@@ -127,15 +127,65 @@ The model successfully learned to distinguish all three reasoning-depth categori
 
 ---
 
-## Sample Classifications
+## Demo Walkthrough
 
-### Correct Predictions (Fine-Tuned Model)
+This section demonstrates the fine-tuned model classifying real examples from the test set.
 
-| Comment | Predicted Label | Confidence | Explanation |
-|---------|-----------------|------------|-------------|
-| "This album is mid. Production is so boring." | REACTIVE | 1.00 | Pure opinion with no support — correctly identified as lacking reasoning |
-| "The production here is underdeveloped — the drums and bass don't interact at all, they're just layered on top of each other." | SUPPORTED | 1.00 | Specific claim + concrete technical observation — model recognized the supporting reasoning |
-| "There's a production philosophy at play here: the album treats silence and space as instruments. Each track follows: subtract until the song breaks, then add back the minimum needed to rebuild it. This cycle is rarer than people think." | ANALYTICAL | 1.00 | Articulates generalizable principle about production philosophy — model identified the framework-level reasoning |
+### Example 1: REACTIVE Classification
+
+**Input Comment**: "This album is mid. Production is so boring."
+
+**Model Output**:
+```
+Label: REACTIVE
+Confidence: 1.00 (100%)
+```
+
+**Why this is correct**: The comment expresses a negative opinion about production quality but provides no supporting reasoning. It doesn't explain what makes the production boring or what would improve it. The model correctly identified this as a pure emotional reaction without substantive analysis.
+
+---
+
+### Example 2: SUPPORTED Classification
+
+**Input Comment**: "The production here is underdeveloped — the drums and bass don't interact at all, they're just layered on top of each other. Compare that to Bon Iver who builds coherent rhythm sections."
+
+**Model Output**:
+```
+Label: SUPPORTED
+Confidence: 1.00 (100%)
+```
+
+**Why this is correct**: The comment makes a specific technical claim (production is underdeveloped) and supports it with concrete observations (drums/bass separation) plus a comparison point (Bon Iver). The model recognized these supporting details as evidence of reasoning beyond pure opinion.
+
+---
+
+### Example 3: ANALYTICAL Classification
+
+**Input Comment**: "There's a production philosophy at play here: the album treats silence and space as instruments. Each track follows: subtract until the song breaks, then add back the minimum needed to rebuild it. That's radically different from the maximal approach (which layers constantly) or the minimalist approach (which commits to sparse). This 'subtract-then-rebuild' cycle is rarer than people think."
+
+**Model Output**:
+```
+Label: ANALYTICAL
+Confidence: 1.00 (100%)
+```
+
+**Why this is correct**: The comment articulates a generalizable production framework ("subtract-then-rebuild") and contrasts it with other approaches (maximal, minimalist). It makes a claim about how music production works in general, not just why this song works. The model correctly identified the framework-level reasoning that makes this ANALYTICAL.
+
+---
+
+### Example 4: Edge Case (SUPPORTED ↔ ANALYTICAL Boundary)
+
+**Input Comment**: "The vocal layering reminds me of Bon Iver — super ethereal and distant. It's a cool production choice that makes the voice feel less like a lead and more like another instrument."
+
+**Model Output**:
+```
+Label: ANALYTICAL
+Confidence: 0.92 (92%)
+```
+
+**What the model learned**: This comment sits at the boundary between SUPPORTED (specific observation + comparison) and ANALYTICAL (names a principle). The model classified it as ANALYTICAL because it articulates a principle: "voice role can vary on a spectrum (lead vs. instrument)." While the confidence is high, this is a genuinely ambiguous case that could reasonably be labeled either way.
+
+**Why edge cases matter**: Comments at label boundaries are where the model's decision is least certain. This example shows the model learned the subtle difference between describing a song's choices vs. articulating a generalizable principle—but the boundary is soft, not hard.
 
 ---
 
